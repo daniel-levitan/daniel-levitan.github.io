@@ -120,7 +120,7 @@ We start with the datasheet again, on page 20, section 3, "Functional Overview".
 
 Now we know that we need to look for the RCC register responsible for enabling the clocks of peripherals connected to the AHB1 bus.
 
-This information is in the Reference Manual (RM0090), on pages 243–244, section 7.3.10, "RCC AHB1 peripheral clock enable register (`RCC_AHB1ENR`)". There we find the register layout and the corresponding enable bit for each peripheral.
+This information is in the [Reference Manual (RM0090)](https://www.st.com/resource/en/reference_manual/rm0090-stm32f405415-stm32f407417-stm32f427437-and-stm32f429439-advanced-armbased-32bit-mcus-stmicroelectronics.pdf), on pages 243–244, section 7.3.10, "RCC AHB1 peripheral clock enable register (`RCC_AHB1ENR`)". There we find the register layout and the corresponding enable bit for each peripheral.
 
 <p align="center">
 <img src="/images/blog/getting-started-with-stm32/RCC_AHB1ENR.png" alt="RCC_AHB1ENR register" width="800">
