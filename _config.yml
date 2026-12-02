@@ -5,6 +5,7 @@ title: Daniel Levitan
 description: Software engineering, systems, and embedded development
 
 markdown: kramdown
+highlighter: rouge
 
 permalink: /blog/:title/
 
