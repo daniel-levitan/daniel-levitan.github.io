@@ -1,7 +1,7 @@
 ---
 layout: post
 title: From Polling to Interrupts
-description: "How to read and use interrupts."
+description: "Understanding and Handling External Interrupts on the STM32F407."
 ---
 
 # Introduction
