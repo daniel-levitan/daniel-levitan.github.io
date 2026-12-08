@@ -266,6 +266,16 @@ pre code {
     border: none;
 }
 
+/* Inline code */
+code {
+    background-color: #e8e8e8;
+    color: #24292f;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    font-size: 0.9em;
+}
+
 /* Tables */
 article table {
     width: 100%;
