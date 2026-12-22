@@ -331,8 +331,8 @@ This project structure provides us with the following folders and files:
 | `Inc` | Header files (`.h`) belonging to the project. |
 | `Src` | C source files (`.c`) belonging to the project. |
 | `Startup` | Startup assembly code executed when the MCU resets. |
-| `STM32F407VGTx_FLASH.ld` | Linker script defining how code and data are placed in Flash memory. |
-| `STM32F407VGTx_RAM.ld` | Linker script defining how code and data are placed in RAM. |
+| `STM32F407VGTX_FLASH.ld` | Linker script defining how code and data are placed in Flash memory. |
+| `STM32F407VGTX_RAM.ld` | Linker script defining how code and data are placed in RAM. |
 
 
 In the boilerplate code, there is also a preprocessor check involving `__SOFT_FP__` and `__ARM_FP`. The first indicates that the project is configured to use software floating-point support, while the second indicates that the compiler targets hardware floating-point instructions.
