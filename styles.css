@@ -264,6 +264,8 @@ pre code {
     background: none;
     padding: 0;
     border: none;
+    tab-size: 4;
+    -moz-tab-size: 4;
 }
 
 /* Inline code */
