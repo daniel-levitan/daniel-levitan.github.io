@@ -17,13 +17,16 @@ When the button is pressed, an interrupt will be generated, and the LED's state 
 <br>
 
 <div class="mermaid">
-%%{init: {'theme': 'base', 'themeVariables': {
-    'primaryColor': '#dbeafe',
-    'primaryBorderColor': '#2563eb',
-    'primaryTextColor': '#1e3a8a',
-    'lineColor': '#64748b'
-}}}%%
-
+---
+config:
+  theme: base
+  look: classic
+  themeVariables:
+    primaryColor: '#dbeafe'
+    primaryBorderColor: '#2563eb'
+    primaryTextColor: '#1e3a8a'
+    lineColor: '#64748b'
+---
 flowchart LR    
     A([USER button]) -->|Press| B[MCU]
     B -->|Interrupt handling| C[LED state changes]
@@ -154,7 +157,7 @@ In the Reference Manual, section 12.2, "External interrupt/event controller (EXT
 
 Still in the Reference Manual, item 12.1.1 "NVIC features", we are referred to the [Programming Manual PM0214](https://www.st.com/resource/en/programming_manual/pm0214-stm32-cortexm4-mcus-and-mpus-programming-manual-stmicroelectronics.pdf).
 
-In this document, item 4.3.2, "Interrupt set-enable register x (NVIC_ISERx)", we have:
+In this document, item 4.3.2, "Interrupt set-enable register x (NVIC_ISERX)", we have:
 
 <p align="center">
 <img src="/images/blog/from-polling-to-interrupts/NVIC_ISER.png" alt="NVIC_ISER" width="600">
@@ -207,12 +210,16 @@ If we need to have a recipe of the steps we need to take to configure our board,
 We can think of what is happening as the diagram below shows us:
 
 <div class="mermaid">
-%%{init: {'theme': 'base', 'themeVariables': {
-    'primaryColor': '#dbeafe',
-    'primaryBorderColor': '#2563eb',
-    'primaryTextColor': '#1e3a8a',
-    'lineColor': '#64748b'
-}}}%%
+---
+config:
+  theme: base
+  look: classic
+  themeVariables:
+    primaryColor: '#dbeafe'
+    primaryBorderColor: '#2563eb'
+    primaryTextColor: '#1e3a8a'
+    lineColor: '#64748b'
+---
 flowchart LR
     
     A["Physical Signal"] -- Signal --> B
@@ -228,13 +235,16 @@ We will press the USER button, generating a signal that is received through a ph
 
 
 <div class="mermaid">
-%%{init: {'theme': 'base', 'themeVariables': {
-    'primaryColor': '#dbeafe',
-    'primaryBorderColor': '#2563eb',
-    'primaryTextColor': '#1e3a8a',
-    'lineColor': '#64748b'
-}}}%%
-
+---
+config:
+  theme: base
+  look: classic
+  themeVariables:
+    primaryColor: '#dbeafe'
+    primaryBorderColor: '#2563eb'
+    primaryTextColor: '#1e3a8a'
+    lineColor: '#64748b'
+---
 flowchart TD
     subgraph config["Configuration"]
         direction LR
@@ -249,13 +259,16 @@ flowchart TD
 <br>
 
 <div class="mermaid">
-%%{init: {'theme': 'base', 'themeVariables': {
-    'primaryColor': '#dbeafe',
-    'primaryBorderColor': '#2563eb',
-    'primaryTextColor': '#1e3a8a',
-    'lineColor': '#64748b'
-}}}%%
-
+---
+config:
+  theme: base
+  look: classic
+  themeVariables:
+    primaryColor: '#dbeafe'
+    primaryBorderColor: '#2563eb'
+    primaryTextColor: '#1e3a8a'
+    lineColor: '#64748b'
+---
 flowchart TD
     subgraph mainGraph["<b>Signal and interrupt path</b>"]
         direction TD
