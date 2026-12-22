@@ -19,13 +19,16 @@ The goal of this project is to configure a hardware timer to generate periodic u
 The diagram below illustrates the basic mechanism, the hardware clock drives the timer counter, which generates an update event when the configured counting period expires. The processor detects this event and responds by toggling the LED.
 
 <div class="mermaid">
-%%{init: {'theme': 'base', 'themeVariables': {
-    'primaryColor': '#dbeafe',
-    'primaryBorderColor': '#2563eb',
-    'primaryTextColor': '#1e3a8a',
-    'lineColor': '#64748b'
-}}}%%
-
+---
+config:
+  theme: base
+  look: classic
+  themeVariables:
+    primaryColor: '#dbeafe'
+    primaryBorderColor: '#2563eb'
+    primaryTextColor: '#1e3a8a'
+    lineColor: '#64748b'
+---
 flowchart LR    
     A("<b>Update event</b>") -->  B   
     B("<b>Processor handles event</b>") --> C
@@ -191,13 +194,16 @@ A timer generates an update event when its counter reaches the auto-reload value
 The event generation is common for both approaches that deal with them. We can see in the diagram below how an event is generated:
 
 <div class="mermaid">
-%%{init: {'theme': 'base', 'themeVariables': {
-    'primaryColor': '#dbeafe',
-    'primaryBorderColor': '#2563eb',
-    'primaryTextColor': '#1e3a8a',
-    'lineColor': '#64748b'
-}}}%%
-
+---
+config:
+  theme: base
+  look: classic
+  themeVariables:
+    primaryColor: '#dbeafe'
+    primaryBorderColor: '#2563eb'
+    primaryTextColor: '#1e3a8a'
+    lineColor: '#64748b'
+---
 flowchart LR    
     A("<b>Timer input clock</b><br/>TIM6CLK = 16 MHz") -->  B   
     B("<b>Prescaler</b><br/>PSC = 999") --> C
@@ -349,7 +355,7 @@ We are almost ready to start the counter. Before that, we need to clear the upda
 We also need to enable the counter by setting the `CEN` bit in the control register 1 (`TIM6_CR1`).
 
 <p align="center">
-<img src="/images/blog/timer-controlled-led/CEN.png" alt="Counter Enable" width="600">
+<img src="/images/blog/timer-controlled-led/CEN.png" alt="Counter Enable" width="200">
 </p>
 
 The result in code is seen below:
@@ -471,40 +477,40 @@ int main(void)
 	GPIOD->MODER &= ~(3U << 24);            /* Clear bits 25:24 */
 	GPIOD->MODER |= (1U << 24);             /* Set bits 25:24 to 01 */
 	/* Set PD12 initial state */
-	GPIOD->BSRR = (1U << 28);       		/* Reset PD12 using a single write */
+	GPIOD->BSRR = (1U << 28);               /* Reset PD12 using a single write */
 
 	/* Set PD14 to output mode */
 	GPIOD->MODER &= ~(3U << 28);            /* Clear bits 29:28 */
 	GPIOD->MODER |= (1U << 28);             /* Set bits 29:28 to 01 */
 	/* Set PD14 initial state */
-	GPIOD->BSRR = (1U << 30);       		/* Reset PD14 using a single write */
+	GPIOD->BSRR = (1U << 30);               /* Reset PD14 using a single write */
 
 	/* 3. Timer configuration */
 	uint32_t clock_source = RCC->CFGR & (3U << 2);   /* Get the source origin */
 	clock_source >>= 2;                              /* Shifting to make the comparison easier */
 
-	if (clock_source != 0)              /* If HSI is not the clock source */
+	if (clock_source != 0)	            	/* If HSI is not the clock source */
 	{
-		GPIOD->BSRR = (1U << 14);       /* Set PD14 */
-		for (;;);						/* Don't continue, stop right here */
+		GPIOD->BSRR = (1U << 14);       	/* Set PD14 */
+		for (;;);                       	/* Don't continue, stop right here*/
 	}
-
 
 	RCC->CFGR &= ~(8U << 4);   /* Setting HPRE (AHB prescaler) to 0xxx. System clock not divided. */
 	RCC->CFGR &= ~(4U << 10);  /* Setting PPRE1 (APB1 prescaler) to 0xx. AHB clock not divided. */
 
 	TIM6->CNT = 0U;                         /* Cleaning the counter count */
 	TIM6->PSC = 999U;                       /* Prescale is 1000. 16,000,000 / 1000 = 16,000 */
-	TIM6->ARR = 7999U;		     	        /* 16,000 / 8,000 = 2 Hz, or T = 1/2 sec */
+	TIM6->ARR = 7999U;                      /* 16,000 / 8,000 = 2 Hz, or T = 1/2 sec */
 
-	TIM6->EGR = (1U << 0);                  /* Set Update Generation.
-	 	 	 	 	 	 	 	 	 	       Re-initialize the counter and generates an update of the registers. */
+	TIM6->EGR = (1U << 0);                  /* Set Update Generation. */
+	                                        /* Re-initialize the counter and generates an */
+	                                        /* update of the registers. */
 
 	TIM6->SR &= ~(1U << 0);                 /* Clear the interrupt flag */
 
 	TIM6->CR1 |= (1U << 0);                 /* CEN is enabled, set to 1 */
 
-    /* Loop forever */
+	/* Loop forever */
 	for(;;)
 	{
 		if (TIM6->SR & (1U << 0)) /* The event occurred */
@@ -522,7 +528,7 @@ If we want to handle this exercise using interrupts, we need to change the last 
 The update interrupt enable bit in the DMA/interrupt enable register must be set, as described in section 20.4.3 of the Reference Manual, "TIM6 and TIM7 DMA/Interrupt enable register (`TIMx_DIER`)".
 
 <p align="center">
-<img src="/images/blog/timer-controlled-led/UIE.png" alt="Update interrupt enable" width="600">
+<img src="/images/blog/timer-controlled-led/UIE.png" alt="Update interrupt enable" width="300">
 </p>
 
 The corresponding NVIC entry is shown here.
@@ -586,22 +592,22 @@ int main(void)
 	GPIOD->MODER &= ~(3U << 24);            /* Clear bits 25:24 */
 	GPIOD->MODER |= (1U << 24);             /* Set bits 25:24 to 01 */
 	/* Set PD12 initial state */
-	GPIOD->BSRR = (1U << 28);       		/* Reset PD12 using a single write */
+	GPIOD->BSRR = (1U << 28);               /* Reset PD12 using a single write */
 
 	/* Set PD14 to output mode */
 	GPIOD->MODER &= ~(3U << 28);            /* Clear bits 29:28 */
 	GPIOD->MODER |= (1U << 28);             /* Set bits 29:28 to 01 */
 	/* Set PD14 initial state */
-	GPIOD->BSRR = (1U << 30);       		/* Reset PD14 using a single write */
+	GPIOD->BSRR = (1U << 30);               /* Reset PD14 using a single write */
 
 	/* 3. Timer configuration */
 	uint32_t clock_source = RCC->CFGR & (3U << 2);   /* Get the source origin */
 	clock_source >>= 2;                              /* Shifting to make the comparison easier */
 
-	if (clock_source != 0)              /* If HSI is not the clock source */
+	if (clock_source != 0)  			/* If HSI is not the clock source */
 	{
-		GPIOD->BSRR = (1U << 14);       /* Set PD14 */
-		for (;;);						/* Don't continue, stop right here */
+		GPIOD->BSRR = (1U << 14);       	/* Set PD14 */
+		for (;;);                       	/* Don't continue, stop right here */
 	}
 
 
@@ -610,12 +616,13 @@ int main(void)
 
 	TIM6->CNT = 0U;                     /* Cleaning the counter count */
 	TIM6->PSC = 999U;                   /* Prescale is 1000. 16,000,000 / 1000 = 16,000 */
-	TIM6->ARR = 7999U;		     	    /* 16,000 / 8,000 = 2 Hz, or T = 1/2 sec */
+	TIM6->ARR = 7999U;                  /* 16,000 / 8,000 = 2 Hz, or T = 1/2 sec */
 
-	TIM6->EGR = (1U << 0);              /* Set Update Generation.
-	 	 	 	 	 	 	 	 	 	   Re-initialize the counter and generates an update of the registers. */
+	TIM6->EGR = (1U << 0);              /* Set Update Generation. */
+                                		/* Re-initialize the counter and generates an */
+                                    	/* update of the registers. */
 
-    /* 4. Enable interrupt */
+	/* 4. Enable interrupt */
 	TIM6->SR &= ~(1U << 0);             /* Clear the interrupt */
 
 	TIM6->DIER |= (1U << 0);            /* Enable update interrupt */
