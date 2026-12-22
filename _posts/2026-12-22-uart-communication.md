@@ -1821,6 +1821,6 @@ The test was done exactly as in the polling version.
 
 # Summary and conclusion
 
-In this project, we established two-way communication between the board and a computer using UART4. We started by sending a single character, then strings, then receiving commands, all with polling. We then moved to interrupts, with a ring buffer for transmission and flags to coordinate reception.
+In this project, we established two-way communication between the board and a computer using `UART4`. We started by sending a single character, then strings, then receiving commands, all with polling. We then moved to interrupts, with a ring buffer for transmission and flags to coordinate reception.
 
 The main lesson was that once the main program and an ISR share data, we must think about who can interrupt whom. One limitation remains: characters received while a command is pending are dropped. An RX ring buffer would solve this.
